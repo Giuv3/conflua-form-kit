@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conflua Form Kit – local demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17233b;font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:3rem auto;padding:2rem;background:white;border:1px solid #dfe4ed;border-radius:16px}
+h1{line-height:1.15}label{display:block;margin:1rem 0}input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:.4rem;padding:.7rem;border:1px solid #8390a5;border-radius:6px;font:inherit}
+button{background:#234ec5;color:white;border:0;border-radius:6px;padding:.8rem 1.3rem;font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1877d3;outline-offset:3px}#status{min-height:1.5em}
+@media(max-width:650px){main{margin:1rem;padding:1.3rem}}
+</style>
+</head>
+<body><main>
+<p>CONFLUA FORM KIT · v0.1.0</p>
+<h1>Contact form demo</h1>
+<p>Try validation with fictional details. Nothing is sent or saved.</p>
+<form id="contact" action="#" method="post">
+<label>Name <input name="name" required maxlength="150" autocomplete="off"></label>
+<label>Email <input name="email" type="email" required maxlength="254" autocomplete="off"></label>
+<label>Message <textarea name="message" required maxlength="5000" rows="5"></textarea></label>
+<div hidden><label>Leave blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label><input name="consent" type="checkbox" required> I understand that this demo validates fictional data locally.</label>
+<button id="submit" disabled>Validate form</button>
+<noscript>JavaScript is required for this local demo.</noscript>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module">
+import { attachForm } from "../src/index.js";
+const status = document.querySelector("#status");
+attachForm(document.querySelector("#contact"), {
+  onValid() { status.textContent = "Success! Your form passed local validation. Nothing was sent."; },
+  onInvalid() { status.textContent = "Validation failed. Check your fields and try again."; }
+});
+document.querySelector("#submit").disabled = false;
+</script>
+</main></body></html>
